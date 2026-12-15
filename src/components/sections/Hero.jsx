@@ -1,3 +1,4 @@
+import Arrow from '../ui/Arrow';
 import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 import { useMode } from '../../theme/ThemeContext';
@@ -45,19 +46,20 @@ const Portrait = styled(Depth)`
   }
 `;
 const Strip = styled.div`
-  display: grid; grid-template-columns: 1.4fr 1fr 0.8fr;
+  display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.15fr;
   border-top: 1px solid ${(p) => p.theme.ruleStrong};
   > a { padding: 1.25rem 1.5rem; text-decoration: none; border-left: 1px solid ${(p) => p.theme.rule}; }
   > a:first-child { padding-left: 0; border-left: 0; }
   b { display: block; font-size: 0.96rem; font-weight: 550; margin: 0.2rem 0; }
   small { display: block; color: ${(p) => p.theme.graphite}; font-size: 0.76rem; }
   a:hover b { color: ${(p) => p.theme.seal}; }
-  @media (max-width: 600px) {
+  @media (max-width: 900px) {
     grid-template-columns: 1fr 1fr;
     > a { padding: 1rem 0; }
     > a:first-child { grid-column: 1/-1; border-bottom: 1px solid ${(p) => p.theme.rule}; }
     > a:nth-child(2) { border: 0; }
-    > a:last-child { padding-left: 1.2rem; }
+    > a:nth-child(3) { padding-left: 1.2rem; }
+    > a:last-child { grid-column: 1/-1; border-left: 0; border-top: 1px solid ${(p) => p.theme.rule}; }
   }
 `;
 export default function Hero() {
@@ -69,12 +71,12 @@ export default function Hero() {
     <Shell>
       <Composition>
         <Copy>
-          <Meta $seal>Cybersecurity · Network / Cloud / AppSec</Meta>
-          <motion.h1 initial={{ opacity: 0, transform: reduce ? "none" : "translateY(26px)" }} animate={{ opacity: 1, transform: "translateY(0)" }} transition={{ duration: .7, ease: [.23, 1, .32, 1] }}>Sathwik HS<span style={{ color: 'var(--seal)' }}>.</span></motion.h1>
+          <Meta $seal>Cybersecurity · Cloud / Network / AppSec</Meta>
+          <motion.h1 initial={reduce ? false : { opacity: 0, transform: "translateY(26px)" }} animate={{ opacity: 1, transform: "translateY(0)" }} transition={{ duration: .7, ease: [.23, 1, .32, 1] }}>Sathwik HS<span style={{ color: 'var(--seal)' }}>.</span></motion.h1>
           <p>{profile.standfirst}</p>
           <Actions>
-            <Action as={Link} to="/#work" $primary>Explore my work <span aria-hidden="true">↗</span></Action>
-            <Action href={profile.resume} target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↗</span></Action>
+            <Action as={Link} to="/#work" $primary>Explore my work <span aria-hidden="true"><Arrow /></span></Action>
+            <Action href={profile.resume} target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true"><Arrow /></span></Action>
           </Actions>
           <Availability />
         </Copy>
@@ -88,8 +90,9 @@ export default function Hero() {
         </Portrait>
       </Composition>
       <Strip>
-        <Link to="/#record"><Meta>Currently · Oct 2026–present</Meta><b>Technical Intern, Noventiq India ↗</b><small>Enterprise network & cloud security training</small></Link>
-        {credentials.map((item) => <a key={item.name} href={item.href} target="_blank" rel="noopener noreferrer"><Meta>Certification</Meta><b>{item.name} ↗</b><small>{item.detail}</small></a>)}
+        <Link to="/#record"><Meta>Currently · Oct 2026–present</Meta><b>Technical Intern, Noventiq India <Arrow /></b><small>Azure network design & firewall policy</small></Link>
+        {credentials.map((item) => <a key={item.name} href={item.href} target="_blank" rel="noopener noreferrer"><Meta>Certification</Meta><b>{item.name} <Arrow /></b><small>{item.detail}</small></a>)}
+        <Link to="/#practice"><Meta>CTF team co-founder</Meta><b>F_S0CI3TY <Arrow /></b><small>IIT Hyderabad runner-up · 15+ CTFs</small></Link>
       </Strip>
     </Shell>
   </Intro>;

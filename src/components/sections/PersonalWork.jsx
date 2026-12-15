@@ -1,3 +1,4 @@
+import Arrow from '../ui/Arrow';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import { Shell, Quiet, Meta } from '../ui/Primitives';
@@ -15,7 +16,7 @@ const Heading = styled.header`
   h2 { font-size: clamp(2.7rem, 5vw, 4.5rem); font-weight: 450; line-height: 1.03; max-width: 15ch; }
   a { font-size: .85rem; }
   .cut { display: flex; align-items: center; gap: 1rem; }
-  .cut svg { width: 33px; height: 33px; color: ${(p) => p.theme.seal}; }
+  .cut > svg { width: 33px; height: 33px; color: ${(p) => p.theme.seal}; }
 `;
 const Preview = styled(Depth)`
   position: relative; isolation: isolate; padding: 1.25rem; border: 1px solid ${(p) => p.theme.rule}; border-radius: 18px;
@@ -46,7 +47,7 @@ const Case = styled.article`
 `;
 export default function PersonalWork() {
   return <Section id="work" data-reading-section><Shell>
-    <Reveal><Heading><h2>Curiosity,<br />put to work.</h2><div className="cut"><Signature kind="claws" /><Quiet as={Link} to="/projects">All {projects.length} projects ↗</Quiet></div></Heading></Reveal>
+    <Reveal><Heading><h2>Curiosity,<br />put to work.</h2><div className="cut"><Signature kind="claws" /><Quiet as={Link} to="/projects">All {projects.length} projects <Arrow /></Quiet></div></Heading></Reveal>
     <Grid>{featured.map((project, i) => <Reveal key={project.id} delay={i % 2 * .06} distance={28}>
       <Case>
         <Preview strength={7}>
@@ -55,9 +56,9 @@ export default function PersonalWork() {
             : <Diagram kind={project.diagram} />}
         </Preview>
         <div className="kind"><Meta $seal>{project.domain}</Meta>{project.slug === 'aethel' && <Signature kind="web" />}</div>
-        <div className="top"><h3><Link to={`/project/${project.slug}`}>{project.title}</Link></h3><Link className="arrow" to={`/project/${project.slug}`} aria-label={`Read the ${project.title} case study`}>↗</Link></div>
+        <div className="top"><h3><Link to={`/project/${project.slug}`}>{project.title}</Link></h3><Link className="arrow" to={`/project/${project.slug}`} aria-label={`Read the ${project.title} case study`}><Arrow /></Link></div>
         <p>{project.summary}</p><small>{project.shortContext}</small>
-        <nav aria-label={`${project.title} links`}><Quiet as={Link} to={`/project/${project.slug}`}>Read case study ↗</Quiet><Quiet href={project.links[0].href} target="_blank" rel="noopener noreferrer">Source ↗</Quiet></nav>
+        <nav aria-label={`${project.title} links`}><Quiet as={Link} to={`/project/${project.slug}`}>Read case study <Arrow /></Quiet><Quiet href={project.links[0].href} target="_blank" rel="noopener noreferrer">Source <Arrow /></Quiet></nav>
       </Case>
     </Reveal>)}</Grid>
   </Shell></Section>;

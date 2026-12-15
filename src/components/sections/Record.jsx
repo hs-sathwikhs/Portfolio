@@ -1,3 +1,4 @@
+import Arrow from '../ui/Arrow';
 import styled from 'styled-components';
 import { Band, Shell, Meta, Quiet } from '../ui/Primitives';
 import { record, education } from '../../data/timeline';
@@ -38,7 +39,7 @@ export default function Record() {
       </div></Reveal>
       <Ledger>{group.items.map((item) => <Reveal key={item.org} distance={22}><article>
         <Meta $seal={item.current}>{item.from} - {item.to}</Meta>
-        <h3><Quiet href={item.href} target="_blank" rel="noopener noreferrer">{item.org} ↗</Quiet></h3>
+        <h3><Quiet href={item.href} target="_blank" rel="noopener noreferrer">{item.org} <Arrow /></Quiet></h3>
         <small>{item.role}</small><p>{item.detail}</p>
       </article></Reveal>)}</Ledger>
     </Layout>)}

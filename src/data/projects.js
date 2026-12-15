@@ -8,16 +8,20 @@ export const projects = [
     "domain": "Security",
     "diagram": "provenance",
     "shortContext": "My focus: Hub & provenance · four-person team",
-    "summary": "Verified adapter sharing with a hardened Hub, append-only provenance, and independently checkable Merkle checkpoints.",
+    "summary": "Teams can check whether an AI model adapter has changed and verify its place in the release history.",
     "brief": [
-      "Aethel keeps model adapters tied to their content hashes and pinned base-model references. Hub publication validates incoming artifacts before making them available for sharing.",
+      "A LoRA adapter changes how a base model behaves. Aethel records the exact base model revision and a SHA-256 hash for each adapter so a team can detect changed files before using them.",
       "The provenance layer records an append-only Merkle history. Exported proofs can be checked against independently configured EVM checkpoints, with IPFS mirrors for artifact distribution."
     ],
     "work": [
-      "Configurable bearer-protected writes, bounded uploads and content-hash checks",
+      "The FastAPI Hub supports bearer tokens for writes, limits upload size and checks file hashes.",
       "Validated Hub publication and a nonce-based Content Security Policy",
       "Append-only Merkle log with leaf-position and tree-size-bound proofs",
       "Checkpoint verification against a configured chain, contract and log identity"
+    ],
+    "verification": [
+      "The team’s GitHub Actions workflow runs 950+ pytest tests and enforces 80% coverage. A separate release gate checks accuracy and F1 scores before promotion.",
+      "To verify rollback and restoration on Kubernetes, we checked the restored snapshot against its expected digest."
     ],
     "problem": "Sharing an adapter creates two separate questions: did these bytes change, and were they included in the recorded history? Hash checks answer integrity; independently checked checkpoints answer inclusion. Neither establishes model quality or honest training.",
     "stack": [
@@ -25,6 +29,8 @@ export const projects = [
       "FastAPI",
       "SHA-256",
       "Merkle proofs",
+      "GitHub Actions",
+      "Kubernetes",
       "IPFS",
       "EVM"
     ],
@@ -38,7 +44,7 @@ export const projects = [
         "href": "https://github.com/Kartik-MRK/Aethel/tree/main/docs/evidence"
       }
     ],
-    "context": "Four-person capstone team. My contribution covers most Hub functionality and nearly all provenance functionality; integrations were shared. Teammates handled CLI, version control and ML work.",
+    "context": "I built most of the FastAPI Hub and nearly all of the provenance layer. My teammates built the CLI, version control and ML components. All four of us worked on integration.",
     "caveat": "Designed for a single-team adapter workflow. Content integrity and recorded inclusion are not guarantees about model behaviour. Checkpoint trust depends on the verifier’s chain and contract configuration."
   },
 
@@ -124,7 +130,7 @@ export const projects = [
   {
     id: '13', slug: 'sanket', title: 'Sanket', domain: 'Web', diagram: 'offline',
     shortContext: 'NABARD hackathon project',
-    summary: 'An offline-capable cash-flow app for rural enterprises, with acknowledged sync and an officer review workspace.',
+    summary: 'Rural enterprises can record cash flows offline. Every risk flag needs a plain-language explanation, and officers can log how they responded.',
     brief: [
       'Built for a NABARD hackathon, Sanket connects an enterprise transaction view with an officer workspace for forecasts, bilingual reasons, visits and cash-flow reports.',
       'Entries are queued locally with stable UUIDs. A batch is marked synced only after the API acknowledges every entry; duplicate retries do not create duplicate transactions, and conflicting reuse of an ID is rejected.',
@@ -413,7 +419,9 @@ export const projects = [
  */
 export const domains = ['All', 'Security', 'Systems', 'AI', 'Web', 'Blockchain'];
 
-export const featured = projects.filter((project) => ['12', '1', '2', '13'].includes(project.id));
+export const featured = ['aethel', 'decentra-cert', 'sanket', 'mini-raft-board'].map(
+  (slug) => projects.find((project) => project.slug === slug),
+);
 
 /** Accepts an id or a slug, so older /project/2 links keep resolving. */
 export function findProject(key) {

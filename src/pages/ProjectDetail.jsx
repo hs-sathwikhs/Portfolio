@@ -309,6 +309,15 @@ export default function ProjectDetail() {
             </Block>
           </Reveal>
 
+          {project.verification && (
+            <Reveal>
+              <Block>
+                <h2>How we verified releases</h2>
+                <Prose>{project.verification.map((text) => <p key={text}>{text}</p>)}</Prose>
+              </Block>
+            </Reveal>
+          )}
+
           {project.caveat ? (
             <Reveal>
               <Stated>

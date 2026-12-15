@@ -11,10 +11,24 @@ const Banner = styled.section`
   inset: auto 1rem 1rem;
   margin-inline: auto;
   z-index: 200;
-  max-width: 48rem;
+  max-width: 55rem;
+  @media (min-width: 820px) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1.5rem;
+    > div { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+    & p { margin: .25rem 0 0; }
+  }
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
-  padding: clamp(1rem, 3vw, 1.5rem);
+  padding: 1rem;
+  @media (max-width: 600px) {
+    inset: auto .5rem .5rem;
+    padding: .75rem;
+    & h2 { font-size: 1.15rem; }
+    & p { margin-block: .35rem .55rem; font-size: .85rem; }
+    & button { padding: .4rem .6rem; font-size: .82rem; }
+  }
   background: ${(p) => p.theme.paper};
   border: 1px solid ${(p) => p.theme.ruleStrong};
   border-radius: ${(p) => p.theme.radius.sm};
@@ -104,10 +118,10 @@ export function CookiePreferencesProvider({ children }) {
       {!consent && (
         <Banner aria-labelledby="cookie-banner-title">
           <h2 id="cookie-banner-title">Your privacy choices</h2>
-          <p>With your permission, Google Analytics measures page visits, résumé clicks and contact actions. Optional analytics cookies stay off until you accept. Your form details are not sent to analytics.</p>
+          <p>Allow Google Analytics to count visits, résumé clicks and contact actions? Form details are excluded.</p>
           <Buttons>
-            <ActionButton type="button" onClick={() => choose(false)}>Reject analytics</ActionButton>
-            <ActionButton type="button" onClick={() => choose(true)}>Accept analytics</ActionButton>
+            <ActionButton type="button" onClick={() => choose(false)}>Reject</ActionButton>
+            <ActionButton type="button" onClick={() => choose(true)}>Accept</ActionButton>
             <Settings type="button" onClick={open} aria-haspopup="dialog">Preferences</Settings>
           </Buttons>
         </Banner>

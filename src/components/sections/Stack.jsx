@@ -11,9 +11,9 @@ export default function Stack() {
   return <Band id="stack" data-reading-section><Shell>
     <Reveal><h2>Tools, in context.</h2></Reveal>
     <Grid>
-      <Reveal><Meta>Network & cloud study</Meta><p>Azure security fundamentals, Palo Alto, Check Point, Fortinet, Cisco Packet Tracer.</p></Reveal>
-      <Reveal delay={.06}><Meta>Security practice</Meta><p>Burp Suite, Nmap, Wireshark, Linux. Web exploitation, cryptography, forensics, and OSINT.</p></Reveal>
-      <Reveal delay={.12}><Meta>Building systems</Meta><p>Python, Node.js, Java, C, Solidity. FastAPI, Docker, WebSockets, and React.</p></Reveal>
+      <Reveal><Meta>Cloud & network security</Meta><p>I plan Azure VNets, NSGs and Entra ID access, and study firewall policies across Palo Alto, Check Point and Fortinet.</p></Reveal>
+      <Reveal delay={.06}><Meta>Security practice</Meta><p>I use Burp Suite and Postman for web and API testing, Wireshark for packet analysis, and Nmap in Linux labs.</p></Reveal>
+      <Reveal delay={.12}><Meta>Building systems</Meta><p>I build Python APIs with FastAPI, test with pytest and GitHub Actions, and verify releases on Docker and Kubernetes.</p></Reveal>
     </Grid>
   </Shell></Band>;
 }

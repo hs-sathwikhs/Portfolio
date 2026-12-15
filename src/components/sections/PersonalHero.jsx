@@ -1,3 +1,4 @@
+import Arrow from '../ui/Arrow';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform, useMotionTemplate } from 'framer-motion';
@@ -93,20 +94,20 @@ export default function PersonalHero() {
           <span className="line" aria-hidden="true"><motion.span className="word" initial={{ transform: reduce ? 'none' : 'translateY(110%)' }} animate={{ transform: 'translateY(0)' }} transition={{ duration: .85, delay: .07, ease: [.23, 1, .32, 1] }}>HS.</motion.span></span>
         </h1>
         <p>Focused on network and cloud security, AppSec, and pentesting.</p>
-        <Actions><Action as={Link} to="/#work" $primary>Explore the work <span aria-hidden="true">↗</span></Action><Action href={profile.resume} target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↗</span></Action></Actions>
+        <Actions><Action as={Link} to="/#work" $primary>Explore the work <span aria-hidden="true"><Arrow /></span></Action><Action href={profile.resume} target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true"><Arrow /></span></Action></Actions>
         <Availability />
       </Content>
       <Photograph style={{ transform: reduce ? 'none' : photoTransform }}>
         <img src={profile.portrait.webp} alt={profile.portrait.alt} width="640" height="800" fetchPriority="high" />
       </Photograph>
       <Foot>
-        <div className="current"><span>Currently</span><b><Quiet as={Link} to="/#record">Technical Intern · Noventiq India ↗</Quiet></b></div>
+        <div className="current"><span>Currently</span><b><Quiet as={Link} to="/#record">Technical Intern · Noventiq India <Arrow /></Quiet></b></div>
         <div className="certifications" role="group" aria-labelledby="personal-certifications-label">
           <span id="personal-certifications-label">Certifications</span>
           <CredentialLinks>
             {credentials.map((item) => <li key={item.name}>
               <a href={item.href} target="_blank" rel="noopener noreferrer">
-                <strong>{item.name} <span aria-hidden="true">↗</span></strong>
+                <strong>{item.name} <span aria-hidden="true"><Arrow /></span></strong>
                 <small>{item.detail}</small>
               </a>
             </li>)}

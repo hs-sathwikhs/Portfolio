@@ -17,8 +17,8 @@ export default function Home() {
   return <>
     <Hero />
     <Work />
-    <Practice />
     <Record />
+    <Practice />
     <Stack />
     <Contact />
   </>;

@@ -1,3 +1,4 @@
+import Arrow from '../ui/Arrow';
 import styled from 'styled-components';
 import { Band, Shell, Meta, Quiet } from '../ui/Primitives';
 import { practice } from '../../data/practice';
@@ -24,7 +25,7 @@ export default function Practice() {
   return <Band id="practice" data-reading-section $recessed><Shell><Grid>
     <Reveal><Intro><Meta $seal>Security practice</Meta><h2>F_S0CI3TY.</h2>{presentation === "personal" && <Signature kind="echo" style={{width: 34}} />}<p>I co-founded a CTF team. We compete across web exploitation, cryptography, forensics, OSINT, and blockchain.</p>
       <p style={{ marginTop: '1rem' }}>The team platform also brings security into the build: authenticated admin writes, server-side flag checks, and rate limits.</p>
-      <nav aria-label="Security practice links"><Quiet href="https://fs0ci3ty.vercel.app/" target="_blank" rel="noopener noreferrer">Team site ↗</Quiet><Quiet href="https://tryhackme.com/p/KXSYRR" target="_blank" rel="noopener noreferrer">TryHackMe ↗</Quiet><Quiet href="https://github.com/hs-sathwikhs/WRITEUP" target="_blank" rel="noopener noreferrer">Solve scripts ↗</Quiet></nav>
+      <nav aria-label="Security practice links"><Quiet href="https://fs0ci3ty.vercel.app/" target="_blank" rel="noopener noreferrer">Team site <Arrow /></Quiet><Quiet href="https://tryhackme.com/p/KXSYRR" target="_blank" rel="noopener noreferrer">TryHackMe <Arrow /></Quiet><Quiet href="https://github.com/hs-sathwikhs/WRITEUP" target="_blank" rel="noopener noreferrer">Solve scripts <Arrow /></Quiet></nav>
     </Intro></Reveal>
     <Reveal delay={.09}><Results>{practice.standing.map((item) => <div key={item.label}><Meta>{item.label}</Meta><b>{item.value}</b><small>{item.when}</small></div>)}</Results></Reveal>
   </Grid></Shell></Band>;

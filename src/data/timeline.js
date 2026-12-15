@@ -3,8 +3,8 @@ export const record = [
     kind: 'work', role: 'Technical Intern', org: 'Noventiq India',
     href: 'https://noventiq.com/', place: 'Bengaluru, India',
     from: 'Oct 2026', to: 'present', current: true,
-    detail: 'Guided study of enterprise firewall architecture and policies across Palo Alto, Check Point and Fortinet, alongside Azure security fundamentals on the Microsoft certification path.',
-    tags: ['Network security', 'Firewalls', 'Azure'],
+    detail: 'I present Azure hub-and-spoke designs at weekly architecture reviews with my mentors. I plan subnets, DNS, network security groups and Entra ID access, and document how firewall policies restrict traffic between network segments.',
+    tags: ['Azure', 'Entra ID', 'Firewalls', 'WAF', 'VPN'],
   },
   {
     kind: 'work',

@@ -8,7 +8,7 @@ export const profile = {
   disciplines: ['Network security', 'Cloud security', 'AppSec', 'Pentesting'],
   shortFocus: 'Security & systems', city: 'Bengaluru, India',
   availability: 'Seeking a Jan–Jun 2027 internship', opportunity: 'Open to full-time opportunities',
-  standfirst: 'A cybersecurity enthusiast at PES University, focused on network and cloud security, application security, and pentesting.',
+  standfirst: 'I’m a final-year computer science student at PES University. At Noventiq India, I design Azure networks under mentor review. In my capstone, I build tools to verify the integrity of AI model updates.',
   portrait: { webp: '/images/portrait.webp', jpg: '/images/portrait.jpg', alt: 'Sathwik, outdoors with hills in the background' },
   resume: '/resume.pdf', email: 'hs.sathwikhs@gmail.com', phone: '+91 99644 66062', phoneHref: '+919964466062',
   social: [

@@ -1,3 +1,4 @@
+import Arrow from '../ui/Arrow';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import { Band, Shell, Meta, Quiet } from '../ui/Primitives';
@@ -23,7 +24,7 @@ const Entry = styled.article`
   h3 a { text-decoration: none; }
   h3 a:hover { color: ${(p) => p.theme.seal}; }
   p { color: ${(p) => p.theme.graphite}; max-width: 49ch; font-size: 0.94rem; }
-  small { display: block; font-size: 0.76rem; color: ${(p) => p.theme.graphite}; margin-top: 1rem; }
+  small { display: block; font-size: 0.84rem; color: ${(p) => p.theme.graphite}; margin-top: 1rem; }
 `;
 const Plate = styled.div`
   background: ${(p) => p.theme.paper2}; border: 1px solid ${(p) => p.theme.rule};
@@ -42,14 +43,14 @@ export default function Work() {
   const { presentation } = useMode();
   if (presentation === 'personal') return <PersonalWork />;
   return <Band id="work" data-reading-section><Shell>
-    <Heading><h2>Selected work.</h2><Quiet as={Link} to="/projects">All {projects.length} projects ↗</Quiet></Heading>
+    <Heading><h2>Selected work.</h2><Quiet as={Link} to="/projects">All {projects.length} projects <Arrow /></Quiet></Heading>
     <Grid>{featured.map((project) => <Reveal key={project.id} distance={12}><Entry>
       <div><Meta $seal>{project.domain}</Meta><h3><Link to={`/project/${project.slug}`}>{project.title}</Link></h3><p>{project.summary}</p>
         <small>{project.shortContext}</small>
-        <Links><Quiet as={Link} to={`/project/${project.slug}`}>Read case study ↗</Quiet><Quiet href={project.links[0].href} target="_blank" rel="noopener noreferrer">Source ↗</Quiet></Links>
+        <Links><Quiet as={Link} to={`/project/${project.slug}`}>Read case study <Arrow /></Quiet><Quiet href={project.links[0].href} target="_blank" rel="noopener noreferrer">Source <Arrow /></Quiet></Links>
       </div>
       <Plate><Diagram kind={project.diagram} /></Plate>
     </Entry></Reveal>)}</Grid>
-    <Tail><Meta>Also explore</Meta><Quiet as={Link} to="/project/bank-networks">Bank Networks · VLANs, routing & ASA firewalls ↗</Quiet></Tail>
+    <Tail><Meta>Also explore</Meta><Quiet as={Link} to="/project/bank-networks">Bank Networks · VLANs, routing & ASA firewalls <Arrow /></Quiet></Tail>
   </Shell></Band>;
 }

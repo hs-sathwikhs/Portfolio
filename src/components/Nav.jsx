@@ -1,3 +1,4 @@
+import Arrow from './ui/Arrow';
 import { useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
@@ -132,7 +133,7 @@ export default function Nav() {
       <nav aria-label="Mobile navigation">{links.map(({ label, to }) => <Link key={to} to={to} onClick={close}>{label}</Link>)}
         <Link to="/#practice" onClick={close}>Security practice</Link>
         <Link to="/projects" onClick={close}>All projects</Link>
-        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" onClick={close}>Résumé ↗</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" onClick={close}>Résumé <Arrow /></a>
       </nav>
     </Menu>
   </>;

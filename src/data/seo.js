@@ -1,7 +1,7 @@
 import { projects, findProject } from './projects.js';
 
 export const SITE_URL = 'https://sathwikhs.vercel.app';
-export const HOME_DESCRIPTION = 'Sathwik HS, cybersecurity enthusiast and Technical Intern at Noventiq India. Network/cloud security, AppSec and pentesting. Seeking Jan–Jun 2027 internships and full-time opportunities.';
+export const HOME_DESCRIPTION = 'Sathwik HS, Technical Intern at Noventiq India and final-year CS student at PES University. Azure network design, API security and AI model integrity.';
 export const indexablePaths = ['/', '/projects', ...projects.map((project) => `/project/${project.slug}`)];
 
 export function getPageMeta(pathname) {
